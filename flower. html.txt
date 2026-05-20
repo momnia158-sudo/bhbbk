@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Flower Bouquet</title>
+    <style>
+        body {
+            background-color: #fce4ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        .bouquet {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* The Flower Structure */
+        .flower {
+            position: absolute;
+            bottom: 150px;
+            transform-origin: bottom center;
+            animation: sway 3s ease-in-out infinite alternate;
+        }
+
+        /* Petals */
+        .petals {
+            width: 50px;
+            height: 50px;
+            background: #ff4081;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .petals::after, .petals::before {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        .petals::after { transform: rotate(30deg); }
+        .petals::before { transform: rotate(60deg); }
+
+        /* Flower Center */
+        .center {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ffeb3b;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+
+        /* Stem */
+        .stem {
+            width: 6px;
+            height: 150px;
+            background: #4caf50;
+            margin: 0 auto;
+            border-radius: 5px;
+        }
+
+        /* Variations */
+        .f1 { left: 80px; animation-delay: 0s; }
+        .f2 { left: 150px; animation-delay: 0.5s; }
+        .f2 .petals { background: #ab47bc; }
+        .f3 { left: 220px; animation-delay: 1s; }
+        .f3 .petals { background: #ff7043; }
+
+        @keyframes sway {
+            from { transform: rotate(-5deg); }
+            to { transform: rotate(5deg); }
+        }
+
+        h1 { color: #880e4f; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="bouquet">
+            <div class="flower f1">
+                <div class="petals"><div class="center"></div></div>
+                <div class="stem"></div>
+            </div>
+            <div class="flower f2">
+                <div class="petals"><div class="center"></div></div>
+                <div class="stem"></div>
+            </div>
+            <div class="flower f3">
+                <div class="petals"><div class="center"></div></div>
+                <div class="stem"></div>
+            </div>
+        </div>
+        <h1>A Gift for You</h1>
+    </div>
+
+</body>
+</html>
